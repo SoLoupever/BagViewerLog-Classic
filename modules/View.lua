@@ -8,7 +8,7 @@ local addonName, ns = ...
 -- Un bloc avec header = true est une section à en-tête (def.count(liste) -> texte).
 -- Une vue ne change que la présentation : le classement reste dans ns.Inventory.
 
-local FIRST_BAG, LAST_BAG = 0, NUM_BAG_SLOTS
+local BAGS = ns.Bags.list
 
 local views, byId, sorted = {}, {}, nil
 local enabled = false
@@ -64,7 +64,7 @@ end
 local function Add(e)
     local list = bags[e.bag]
     if not list then
-        list = {}
+        list = { used = 0 }
         bags[e.bag] = list
     end
     list[#list + 1] = e
@@ -87,7 +87,7 @@ function ns.View.GetSlots(snap)
         for i = 1, #snap.free do Add(snap.free[i]) end
 
         local usedMain = 0
-        for bag = FIRST_BAG, LAST_BAG do
+        for _, bag in ipairs(BAGS) do
             local list = bags[bag]
             if not list then
                 list = { used = 0 }

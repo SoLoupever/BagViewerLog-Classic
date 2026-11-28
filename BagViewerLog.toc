@@ -27,6 +27,7 @@ categories\Registry.lua
 categories\Base.lua
 
 ## ── DONNÉES ───────────────────────────────────────────────────────
+data\Bags.lua
 data\Inventory.lua
 data\Bank.lua
 data\GuildBank.lua
@@ -45,6 +46,7 @@ modules\EquipSets.lua
 modules\Custom.lua
 modules\Order.lua
 modules\Compact.lua
+modules\Reagent.lua
 modules\View.lua
 modules\views\Category.lua
 modules\views\OneBag.lua
@@ -65,6 +67,7 @@ ui\options\Registry.lua
 ui\options\Compact.lua
 ui\Badges.lua
 ui\badges\ItemLevel.lua
+ui\badges\Reagent.lua
 ui\ItemButtons.lua
 ui\buttons\Guild.lua
 ui\buttons\History.lua

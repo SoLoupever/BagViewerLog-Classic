@@ -1,17 +1,21 @@
 local addonName, ns = ...
 
--- Vue "multi-sacs" : une section par sac (sac à dos, 4 sacs).
+-- Vue "multi-sacs" : une section par sac (sac à dos, sacs, composants, clés).
 
-local FIRST_BAG, LAST_BAG = 0, NUM_BAG_SLOTS
-local LABELS = {
-    [0] = "BAGS_BACKPACK", "VIEW_BAG_1", "VIEW_BAG_2", "VIEW_BAG_3", "VIEW_BAG_4",
-}
+local BAGS = ns.Bags.list
+
+local function Label(bag)
+    if bag == 0 then return "BAGS_BACKPACK" end
+    if bag == ns.Bags.reagent then return "VIEW_BAG_REAGENT" end
+    if bag == ns.Bags.keyring then return "VIEW_BAG_KEYRING" end
+    return "VIEW_BAG_" .. bag
+end
 
 local TOPS, KEY = {}, {}
-for bag = FIRST_BAG, LAST_BAG do
-    KEY[bag] = "view_bag" .. bag
-    TOPS[#TOPS + 1] = {
-        id = KEY[bag], labelKey = LABELS[bag],
+for i, bag in ipairs(BAGS) do
+    KEY[bag] = "view_bag" .. (i - 1)
+    TOPS[i] = {
+        id = KEY[bag], labelKey = Label(bag),
         header = true, noAssign = true, count = ns.View.CountText,
     }
 end
@@ -24,7 +28,7 @@ ns.View.Register({
     tops   = function() return TOPS end,
     groups = function(snap)
         local bags = ns.View.GetSlots(snap)
-        for bag = FIRST_BAG, LAST_BAG do out[KEY[bag]] = bags[bag] end
+        for _, bag in ipairs(BAGS) do out[KEY[bag]] = bags[bag] end
         return out
     end,
 })

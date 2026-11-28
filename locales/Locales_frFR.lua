@@ -60,6 +60,8 @@ ns.locales["frFR"] = {
     VIEW_BAG_2         = "Sac 2",
     VIEW_BAG_3         = "Sac 3",
     VIEW_BAG_4         = "Sac 4",
+    VIEW_BAG_REAGENT   = "Composants",
+    VIEW_BAG_KEYRING   = "Porte-clés",
 
     OPTIONS_TITLE      = "Options du sac",
     OPT_COMPACT        = "Sac compact",

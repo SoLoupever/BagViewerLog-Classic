@@ -1,12 +1,13 @@
 local addonName, ns = ...
 
--- Barre des sacs équipés (sac à dos, 4 sacs), en lecture
+-- Barre des sacs équipés (sac à dos, sacs, composants), en lecture
 -- seule, collée à gauche du sac. Les événements ne sont écoutés que visible.
 
 local C = ns.UI.Colors
 
 local SIZE, GAP, PAD = 40, 6, 8
-local FIRST_BAG, LAST_BAG = 0, NUM_BAG_SLOTS
+local FIRST_BAG = 0
+local EQUIPPED = ns.Bags.equipped
 local BACKPACK = "Interface\\Buttons\\Button-Backpack-Up"
 local EMPTY    = "Interface\\PaperDoll\\UI-PaperDoll-Slot-Bag"
 
@@ -50,16 +51,16 @@ local function Refresh()
 end
 
 local function Build()
-    local n = LAST_BAG - FIRST_BAG + 1
+    local n = #EQUIPPED
     bar = ns.UI.Flat(UIParent, "bg", "border")
     bar:SetFrameStrata("HIGH")
     bar:SetSize(PAD * 2 + n * SIZE + (n - 1) * GAP, PAD * 2 + SIZE)
     bar:Hide()
 
-    for bag = FIRST_BAG, LAST_BAG do
+    for i, bag in ipairs(EQUIPPED) do
         local s = ns.UI.Flat(bar, "inner", "innerBorder", "Button")
         s:SetSize(SIZE, SIZE)
-        s:SetPoint("LEFT", bar, "LEFT", PAD + bag * (SIZE + GAP), 0)
+        s:SetPoint("LEFT", bar, "LEFT", PAD + (i - 1) * (SIZE + GAP), 0)
         s.bag = bag
 
         s.icon = s:CreateTexture(nil, "ARTWORK")

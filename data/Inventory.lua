@@ -8,8 +8,7 @@ local addonName, ns = ...
 
 local C_Container, C_Item = C_Container, C_Item
 
--- Sac à dos .. dernier sac équipé.
-local FIRST_BAG, LAST_BAG = 0, NUM_BAG_SLOTS
+local BAGS = ns.Bags.list
 
 local static = {}   -- itemID -> { icon, classID, subClassID, quality }
 local pool   = {}   -- bagID -> slot -> entrée réutilisée
@@ -94,7 +93,7 @@ local function Rebuild(force)
 
     local used, total, n, dirty = 0, 0, 0, false
 
-    for bag = FIRST_BAG, LAST_BAG do
+    for _, bag in ipairs(BAGS) do
         local numSlots = C_Container.GetContainerNumSlots(bag) or 0
         local bagData  = bags and bags[bag]
         total = total + numSlots
@@ -145,7 +144,7 @@ local function ScanTotals()
     if not bags then return end
     local totals = buffers[cur]
     wipe(totals)
-    for bag = FIRST_BAG, LAST_BAG do
+    for _, bag in ipairs(BAGS) do
         local bagData = bags[bag]
         if bagData then
             for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do

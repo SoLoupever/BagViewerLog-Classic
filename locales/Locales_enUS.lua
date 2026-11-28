@@ -60,6 +60,8 @@ ns.locales["enUS"] = {
     VIEW_BAG_2         = "Bag 2",
     VIEW_BAG_3         = "Bag 3",
     VIEW_BAG_4         = "Bag 4",
+    VIEW_BAG_REAGENT   = "Reagents",
+    VIEW_BAG_KEYRING   = "Keyring",
 
     OPTIONS_TITLE      = "Bag options",
     OPT_COMPACT        = "Compact bag",
