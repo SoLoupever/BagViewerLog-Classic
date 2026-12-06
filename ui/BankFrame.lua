@@ -16,12 +16,12 @@ local TAB_ROW_H = 30   -- barre d'onglets (mode compact)
 
 local COLS, PAD, CONTENT_W, FRAME_W
 
-local frame, content, emptyText, Grid, scroll, tabBar, close, bottomBtn
+local frame, content, emptyText, Grid, scroll, tabBar, close, bottomBtn, buyBtn, bagsBtn
 local typeBtns = {}
 local curType, keepInteraction
 local topChrome = TOP_CHROME
 local EMPTY_SNAP = { groups = {}, free = {}, slots = {}, numTabs = 0 }
-local OPTS = { showCustom = false }
+local OPTS = {}
 
 local Refresh
 
@@ -78,6 +78,7 @@ local function ApplyLayout()
     close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -PAD, -10)
     bottomBtn:ClearAllPoints()
     bottomBtn:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", PAD, PAD)
+    bagsBtn.Anchor(PAD)
     AnchorScroll()
     tabBar.SetWidth(compact and 60 or 84, 4)
     Grid.SetMetrics(m, COLS)
@@ -100,6 +101,7 @@ local function Layout()
     SetTopChrome(tabs and TOP_CHROME + TAB_ROW_H or TOP_CHROME)
 
     OPTS.holding = ns.Cursor.GetItemID() ~= nil
+    OPTS.pickFree = ns.UI.DropZone.PickFree
     local contentH = Grid.Render(snap, OPTS)
     content:SetHeight(contentH)
     emptyText:SetShown(snap.numTabs == 0)
@@ -118,6 +120,9 @@ Refresh = function()
     if not (curType and ns.Bank.GetType(curType)) then
         curType = types[1] and types[1].id
     end
+    local def = curType and ns.Bank.GetType(curType)
+    buyBtn.Update(def)
+    bagsBtn.Update(def)
 
     -- Un seul type : pas de sélecteur.
     local showTypes = #types > 1
@@ -152,6 +157,10 @@ local function Build()
     frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
     frame:SetFrameStrata("DIALOG")   -- au-dessus du chat (HIGH)
     frame:EnableMouse(true)
+    ns.UI.DropZone.Attach(frame, function()
+        local snap = curType and ns.Bank.Get(curType)
+        return snap and snap.free
+    end)
     frame:Hide()
     table.insert(UISpecialFrames, "BagViewerLogBankFrame")
 
@@ -163,6 +172,9 @@ local function Build()
     close = ns.UI.Button(frame, 26, 26, "X")
     close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -PAD, -10)
     close:SetScript("OnClick", function() frame:Hide() end)
+
+    buyBtn = ns.UI.BankBuyButton.New(frame, close)
+    bagsBtn = ns.UI.BankBagsButton.New(frame)
 
     tabBar = ns.UI.GuildTabBar.New(frame, function(index)
         local tab = index and ns.Bank.GetTabs(curType)[index]
@@ -212,6 +224,7 @@ local function Build()
     end)
     frame:SetScript("OnHide", function()
         ns.Bank.SetActive(false)
+        ns.Fire("BANK_HIDDEN")
         IB.ReleaseAll()
         -- ÉCHAP ou X : l'interaction banquier se ferme aussi.
         if not keepInteraction and _G.BankFrame and _G.BankFrame:IsShown() then
@@ -262,6 +275,10 @@ function ns.UI.Bank.Hide(keep)
     if not frame then return end
     keepInteraction = keep and frame:IsShown() or false
     frame:Hide()
+end
+
+function ns.UI.Bank.GetFrame()
+    return frame
 end
 
 function ns.UI.Bank.IsShown()

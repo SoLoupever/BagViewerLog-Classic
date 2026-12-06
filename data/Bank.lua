@@ -2,7 +2,9 @@ local addonName, ns = ...
 
 -- Données de banque : registre de types, onglets et objets fournis par chaque
 -- type (ViewerLogAPI pour les objets).
--- def = { id, labelKey, order, getTabs() -> { { ID } }, getData(tabID) }.
+-- def = { id, labelKey, order, getTabs() -> { { ID } }, getData(tabID),
+--         getPurchase() -> nil | { cost, canAfford, enabled, button | popup, data } (optionnel),
+--         bagSlots = adaptateur des sacs de banque (modules/bank/BagSlots.lua, optionnel) }.
 -- Un snapshot par type, reconstruit seulement s'il est périmé ; BANK_CHANGED
 -- n'est émis que si le contenu du type affiché a changé.
 

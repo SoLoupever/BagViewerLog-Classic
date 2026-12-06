@@ -51,6 +51,7 @@ modules\View.lua
 modules\views\Category.lua
 modules\views\OneBag.lua
 modules\views\MultiBag.lua
+modules\bank\BagSlots.lua
 modules\bank\Character.lua
 modules\bank\Tabs.lua
 modules\history\Bags.lua
@@ -69,6 +70,7 @@ ui\Badges.lua
 ui\badges\ItemLevel.lua
 ui\badges\Reagent.lua
 ui\ItemButtons.lua
+ui\DropZone.lua
 ui\buttons\Guild.lua
 ui\buttons\History.lua
 ui\Sections.lua
@@ -76,7 +78,6 @@ ui\PlusSlots.lua
 ui\CategoryGrid.lua
 ui\widgets\SearchBox.lua
 ui\widgets\SortButton.lua
-ui\widgets\MenuButton.lua
 ui\widgets\BagsButton.lua
 ui\widgets\OptionsButton.lua
 ui\widgets\ViewList.lua
@@ -85,6 +86,9 @@ ui\widgets\Money.lua
 ui\widgets\CharButton.lua
 ui\widgets\HistoryButton.lua
 ui\Frame.lua
+ui\bank\BuyButton.lua
+ui\bank\BagsButton.lua
+ui\BankBagBar.lua
 ui\BankFrame.lua
 ui\guild\TabBar.lua
 ui\guild\Footer.lua
@@ -94,7 +98,8 @@ ui\history\CharMenu.lua
 ui\HistoryFrame.lua
 ui\menu\CategoryList.lua
 ui\menu\ItemList.lua
-ui\CategoryMenu.lua
+ui\options\General.lua
+ui\options\Categories.lua
 ui\OptionsMenu.lua
 ui\BagBar.lua
 

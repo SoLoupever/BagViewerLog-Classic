@@ -9,6 +9,12 @@ ns.locales["enUS"] = {
     BANK_TAB_ALL       = "All",
     BANK_MAIN          = "Bank",
     BANK_TAB_FMT       = "Tab %d",
+    BANK_BUY_TIP       = "Buy a slot",
+    BANK_BUY_COST      = "Cost: %s",
+    BANK_BUY_NO_FUNDS  = "Not enough gold",
+    BANK_BAGS_BTN      = "Bank bags",
+    BANK_BAGS_TIP      = "Click a slot to pick up or place a bag. A bag on the cursor replaces the one in the slot.",
+    BANK_BAGS_LOCKED   = "Slot to purchase",
     BANK_BLIZZARD      = "Blizzard frame",
     BANK_BLIZZARD_TIP  = "Buy and equip bank bag slots.",
 
@@ -22,7 +28,6 @@ ns.locales["enUS"] = {
     GUILD_BLIZZARD_TIP   = "Log, info and tab purchase.",
     GUILD_BACK           = "Back to BagViewerLog",
 
-    MENU_BTN             = "Categories",
     MENU_TITLE           = "Categories",
     MENU_SUB             = "Subcategory",
     MENU_RENAME          = "Rename",
@@ -63,7 +68,8 @@ ns.locales["enUS"] = {
     VIEW_BAG_REAGENT   = "Reagents",
     VIEW_BAG_KEYRING   = "Keyring",
 
-    OPTIONS_TITLE      = "Bag options",
+    OPTIONS_TITLE      = "Settings",
+    OPTIONS_TAB_GENERAL = "General",
     OPT_COMPACT        = "Compact bag",
     OPT_COMPACT_DESC   = "Shrinks slots, margins and the maximum bag height. Also enables the tab view in banks.",
 

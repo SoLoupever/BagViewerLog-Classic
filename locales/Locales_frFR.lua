@@ -9,6 +9,12 @@ ns.locales["frFR"] = {
     BANK_TAB_ALL       = "Tous",
     BANK_MAIN          = "Banque",
     BANK_TAB_FMT       = "Onglet %d",
+    BANK_BUY_TIP       = "Acheter un emplacement",
+    BANK_BUY_COST      = "Coût : %s",
+    BANK_BUY_NO_FUNDS  = "Or insuffisant",
+    BANK_BAGS_BTN      = "Sacs de banque",
+    BANK_BAGS_TIP      = "Cliquez un emplacement pour prendre ou poser un sac. Un sac en main remplace celui de l'emplacement.",
+    BANK_BAGS_LOCKED   = "Emplacement à acheter",
     BANK_BLIZZARD      = "Cadre Blizzard",
     BANK_BLIZZARD_TIP  = "Achat et équipement des sacs de banque.",
 
@@ -22,7 +28,6 @@ ns.locales["frFR"] = {
     GUILD_BLIZZARD_TIP   = "Journal, infos et achat d'onglet.",
     GUILD_BACK           = "Retour à BagViewerLog",
 
-    MENU_BTN             = "Catégories",
     MENU_TITLE           = "Catégories",
     MENU_SUB             = "Sous-catégorie",
     MENU_RENAME          = "Renommer",
@@ -63,7 +68,8 @@ ns.locales["frFR"] = {
     VIEW_BAG_REAGENT   = "Composants",
     VIEW_BAG_KEYRING   = "Porte-clés",
 
-    OPTIONS_TITLE      = "Options du sac",
+    OPTIONS_TITLE      = "Paramètres",
+    OPTIONS_TAB_GENERAL = "Général",
     OPT_COMPACT        = "Sac compact",
     OPT_COMPACT_DESC   = "Réduit les emplacements, les marges et la hauteur maximale du sac. Active aussi la vue par onglet en banque.",
 
