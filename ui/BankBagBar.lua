@@ -64,6 +64,7 @@ end
 
 local function Build(count)
     bar = ns.UI.Flat(UIParent, "bg", "border")
+    ns.UI.Surface(bar)
     bar:SetFrameStrata("DIALOG")
     bar:SetSize(PAD * 2 + count * SIZE + (count - 1) * GAP, PAD * 2 + SIZE)
     bar:Hide()

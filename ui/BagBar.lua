@@ -53,6 +53,7 @@ end
 local function Build()
     local n = #EQUIPPED
     bar = ns.UI.Flat(UIParent, "bg", "border")
+    ns.UI.Surface(bar)
     bar:SetFrameStrata("HIGH")
     bar:SetSize(PAD * 2 + n * SIZE + (n - 1) * GAP, PAD * 2 + SIZE)
     bar:Hide()
