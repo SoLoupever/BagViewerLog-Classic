@@ -13,10 +13,16 @@ local COLS_STD, COLS_COMPACT = 20, 16
 local SCROLLBAR_W = 24
 local TOP_CHROME, BOTTOM_CHROME = 80, 52
 local TAB_ROW_H = 30   -- barre d'onglets (mode compact)
+local GRIP_W = 20       -- poignée de redimensionnement, en bas à droite
 
+local MIN_CONTENT_W = 570   -- boutons du haut et du bas tiennent sur cette largeur
 local COLS, PAD, CONTENT_W, FRAME_W
+local capH   -- hauteur max choisie (ns.Resize), nil : écran
 
-local frame, content, emptyText, Grid, scroll, tabBar, close, bottomBtn, buyBtn, bagsBtn
+-- Dimensions vues par la poignée (ui/widgets/ResizeGrip.lua), mises à jour avec le mode.
+local M = { id = "bank", bodyX = 0, scrollW = SCROLLBAR_W, pad = 0, slot = 0, gap = 0, fitCols = 1 }
+
+local frame, content, emptyText, Grid, scroll, tabBar, close, bottomBtn, buyBtn, bagsBtn, grip
 local typeBtns = {}
 local curType, keepInteraction
 local topChrome = TOP_CHROME
@@ -46,12 +52,17 @@ local function GetTypeButton(i)
 end
 
 -- ── Grille ────────────────────────────────────────────────────────
--- Profil de dimensions du mode courant (ui/metrics/) : colonnes, marges, largeur.
+-- Profil de dimensions du mode courant (ui/metrics/) : colonnes (taille choisie
+-- sinon celles du mode), marges, largeur.
 local function ApplyMetrics()
     local compact = ns.Compact.IsEnabled()
     local m = ns.UI.GetMetrics(compact and "compact" or "standard")
-    COLS = compact and COLS_COMPACT or COLS_STD
     PAD = m.pad
+    M.bodyX, M.pad, M.slot, M.gap = PAD, PAD, m.slot, m.gap
+    M.fitCols = math.ceil((MIN_CONTENT_W + m.gap) / (m.slot + m.gap))
+    local cols, maxH = ns.Resize.Get(M.id)
+    COLS = math.max(M.fitCols, cols or (compact and COLS_COMPACT or COLS_STD))
+    capH = maxH
     CONTENT_W = COLS * m.slot + (COLS - 1) * m.gap
     FRAME_W = PAD * 2 + CONTENT_W + SCROLLBAR_W
     return m, compact
@@ -78,7 +89,9 @@ local function ApplyLayout()
     close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -PAD, -10)
     bottomBtn:ClearAllPoints()
     bottomBtn:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", PAD, PAD)
-    bagsBtn.Anchor(PAD)
+    bagsBtn.Anchor(PAD, GRIP_W)
+    grip:ClearAllPoints()
+    grip:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PAD, PAD)
     AnchorScroll()
     tabBar.SetWidth(compact and 60 or 84, 4)
     Grid.SetMetrics(m, COLS)
@@ -106,7 +119,7 @@ local function Layout()
     content:SetHeight(contentH)
     emptyText:SetShown(snap.numTabs == 0)
     -- La fenêtre suit le contenu, plafonnée à la hauteur de l'écran.
-    frame:SetHeight(math.min(contentH + topChrome + BOTTOM_CHROME, UIParent:GetHeight()))
+    frame:SetHeight(math.min(contentH + topChrome + BOTTOM_CHROME, capH or math.huge, UIParent:GetHeight()))
 end
 
 function SwitchType(id)
@@ -148,7 +161,7 @@ local function Build()
     _G["BagViewerLogBankFrame"] = frame
     ApplyMetrics()
     frame:SetSize(FRAME_W, TOP_CHROME + BOTTOM_CHROME)
-    frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
+    ns.UI.Movable.Attach(frame, "bank", "BOTTOMLEFT", 0, 0)
     frame:SetFrameStrata("DIALOG")   -- au-dessus du chat (HIGH)
     frame:EnableMouse(true)
     ns.UI.DropZone.Attach(frame, function()
@@ -192,7 +205,7 @@ local function Build()
         GameTooltip_Hide()
     end)
 
-    scroll = CreateFrame("ScrollFrame", nil, frame, "UIPanelScrollFrameTemplate")
+    scroll = ns.UI.ScrollFrame(frame)
     scroll:SetPoint("TOPLEFT",     frame, "TOPLEFT",     PAD, -TOP_CHROME)
     scroll:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -(PAD + SCROLLBAR_W), BOTTOM_CHROME)
 
@@ -203,6 +216,11 @@ local function Build()
     Grid = ns.UI.NewCategoryGrid({
         content = content, IB = IB, Sections = ns.UI.NewSections(),
         cols = COLS, prefix = "bank:", refresh = Refresh, usePlus = true,
+    })
+    grip = ns.UI.ResizeGrip.New(frame, {
+        frame   = function() return frame end,
+        metrics = function() return M end,
+        descKey = "BANK_RESIZE_DESC",
     })
     ApplyLayout()
 
@@ -234,6 +252,11 @@ local function Build()
         ApplyLayout()
         if frame:IsShown() then Refresh() end
     end)
+    ns.On("RESIZE_CHANGED", function(id)
+        if id ~= M.id then return end
+        ApplyLayout()
+        if frame:IsShown() then Layout() end
+    end)
     ns.On("BANK_TAB_CHANGED", function()
         if not frame:IsShown() then return end
         scroll:SetVerticalScroll(0)
@@ -262,6 +285,11 @@ ns.UI.Bank = {}
 function ns.UI.Bank.Show()
     if not frame then Build() end
     frame:Show()
+end
+
+-- Construit le cadre sans l'afficher.
+function ns.UI.Bank.Preload()
+    if not frame then Build() end
 end
 
 -- keep : masque la vue sans fermer l'interaction (passage au cadre Blizzard).

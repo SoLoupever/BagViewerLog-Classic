@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 -- Bouton qui affiche la barre des sacs de banque (BANK_BAGS_TOGGLE).
--- ns.UI.BankBagsButton.New(parent) -> { Update(def), Anchor(pad) }.
+-- ns.UI.BankBagsButton.New(parent) -> { Update(def), Anchor(pad, rightInset) }.
 -- Visible seulement si le type affiché a des emplacements de sacs (def.bagSlots).
 
 ns.UI.BankBagsButton = {}
@@ -29,9 +29,9 @@ function ns.UI.BankBagsButton.New(parent)
         b:SetShown(def ~= nil and def.bagSlots ~= nil)
     end
 
-    function B.Anchor(pad)
+    function B.Anchor(pad, rightInset)
         b:ClearAllPoints()
-        b:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -pad, pad)
+        b:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -(pad + (rightInset or 0)), pad)
     end
 
     return B

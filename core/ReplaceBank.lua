@@ -43,3 +43,11 @@ ns.On("BANK_BLIZZARD_REQUESTED", function()
     Reveal()
     ns.UI.Bank.Hide(true)
 end)
+
+-- Cadre construit hors de l'ouverture du banquier.
+local loader = CreateFrame("Frame")
+loader:RegisterEvent("PLAYER_LOGIN")
+loader:SetScript("OnEvent", function(self)
+    self:UnregisterAllEvents()
+    ns.UI.Bank.Preload()
+end)

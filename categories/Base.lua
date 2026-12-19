@@ -59,6 +59,11 @@ ns.RegisterCategory({
 })
 
 ns.RegisterCategory({
+    id = "enhancement", labelKey = "CAT_ENHANCEMENT", order = 51, priority = 86,
+    match = ByClass(IC.ItemEnhancement),
+})
+
+ns.RegisterCategory({
     id = "container", labelKey = "CAT_CONTAINER", order = 52, priority = 100,
     match = ByClass(IC.Container),
 })

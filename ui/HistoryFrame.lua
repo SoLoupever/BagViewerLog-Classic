@@ -59,7 +59,7 @@ local function Build()
     ns.UI.Surface(frame)
     _G["BagViewerLogHistoryFrame"] = frame
     frame:SetSize(FRAME_W, TOP_CHROME + BOTTOM_CHROME)
-    frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
+    ns.UI.Movable.Attach(frame, "history", "BOTTOMLEFT", 0, 0)
     frame:SetFrameStrata("DIALOG")
     frame:EnableMouse(true)
     frame:Hide()
@@ -91,7 +91,7 @@ local function Build()
     charBtn.label:SetWordWrap(false)
     charBtn:SetScript("OnClick", function(s) ns.Fire("HISTORY_PICK_CHAR", s) end)
 
-    local scroll = CreateFrame("ScrollFrame", nil, frame, "UIPanelScrollFrameTemplate")
+    local scroll = ns.UI.ScrollFrame(frame)
     scroll:SetPoint("TOPLEFT",     frame, "TOPLEFT",     PAD, -TOP_CHROME)
     scroll:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -(PAD + SCROLLBAR_W), BOTTOM_CHROME)
 

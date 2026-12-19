@@ -46,7 +46,7 @@ local function Build()
     ns.UI.Surface(frame)
     _G["BagViewerLogGuildFrame"] = frame
     frame:SetSize(FRAME_W, TOP_CHROME + BOTTOM_CHROME)
-    frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
+    ns.UI.Movable.Attach(frame, "guild", "BOTTOMLEFT", 0, 0)
     frame:SetFrameStrata("DIALOG")
     frame:EnableMouse(true)
     frame:Hide()
@@ -63,7 +63,7 @@ local function Build()
     tabBar = ns.UI.GuildTabBar.New(frame, function(index) ns.Guild.SetFilter(index) end)
     footer = ns.UI.GuildFooter.New(frame, function() ns.Fire("GUILD_BLIZZARD_REQUESTED") end)
 
-    local scroll = CreateFrame("ScrollFrame", nil, frame, "UIPanelScrollFrameTemplate")
+    local scroll = ns.UI.ScrollFrame(frame)
     scroll:SetPoint("TOPLEFT",     frame, "TOPLEFT",     PAD, -TOP_CHROME)
     scroll:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -(PAD + SCROLLBAR_W), BOTTOM_CHROME)
 
@@ -117,6 +117,11 @@ ns.UI.Guild = {}
 function ns.UI.Guild.Show()
     if not frame then Build() end
     frame:Show()
+end
+
+-- Construit le cadre sans l'afficher.
+function ns.UI.Guild.Preload()
+    if not frame then Build() end
 end
 
 -- keep : masque la vue sans fermer l'interaction (passage au cadre Blizzard).
