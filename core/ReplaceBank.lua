@@ -1,12 +1,44 @@
 local addonName, ns = ...
 
--- Remplace l'affichage de la banque Blizzard. Le BankFrame doit rester "affiché"
--- (son OnHide ferme l'interaction avec le banquier) : on le rend invisible et
--- minuscule. Le bouton « cadre Blizzard » le rend visible (achat d'emplacements,
--- sacs de banque) ; « retour » revient à notre vue.
+-- Remplace l'affichage de la banque Blizzard.
+-- Banque à onglets : cadre Blizzard neutralisé (scripts retirés, parent caché),
+-- notre cadre suit BANKFRAME_OPENED / CLOSED ; l'interaction reste ouverte
+-- jusqu'à CloseBankFrame.
+-- Banque Classic : le BankFrame reste "affiché" (son OnHide ferme l'interaction),
+-- invisible et minuscule ; le bouton « cadre Blizzard » le rend visible (achat
+-- d'emplacements, sacs de banque) ; « retour » revient à notre vue.
 
 local bf = _G.BankFrame
 if not bf then return end
+
+if ns.Env.modernBank then
+    local hidden = CreateFrame("Frame")
+    hidden:Hide()
+
+    bf:SetScript("OnShow", nil)
+    bf:SetScript("OnHide", nil)
+    bf:SetScript("OnEvent", nil)
+    bf:Hide()
+    bf:SetParent(hidden)
+
+    local driver = CreateFrame("Frame")
+    driver:RegisterEvent("PLAYER_LOGIN")
+    driver:RegisterEvent("BANKFRAME_OPENED")
+    driver:RegisterEvent("BANKFRAME_CLOSED")
+    driver:SetScript("OnEvent", function(self, event)
+        if event == "PLAYER_LOGIN" then
+            self:UnregisterEvent(event)
+            ns.UI.Bank.Preload()
+        elseif event == "BANKFRAME_OPENED" then
+            ns.UI.Bank.Show()
+            if ns.UI.Frame.ShowDirect then ns.UI.Frame.ShowDirect() else OpenAllBags() end
+        else
+            ns.UI.Bank.Hide()
+            if ns.UI.Frame.ShowDirect then ns.UI.Frame.Hide() else CloseAllBags() end
+        end
+    end)
+    return
+end
 
 local native = false   -- cadre Blizzard demandé
 
