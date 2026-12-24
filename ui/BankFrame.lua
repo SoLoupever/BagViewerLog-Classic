@@ -179,6 +179,7 @@ local function Build()
     close = ns.UI.Button(frame, 26, 26, "X")
     close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -PAD, -10)
     close:SetScript("OnClick", function() frame:Hide() end)
+    close:SetFrameLevel(close:GetFrameLevel() + 5)   -- au-dessus de la poignée
 
     buyBtn = ns.UI.BankBuyButton.New(frame, close)
     bagsBtn = ns.UI.BankBagsButton.New(frame)

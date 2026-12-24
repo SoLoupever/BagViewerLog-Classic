@@ -6,7 +6,7 @@
 ## Version: 0.1.0
 ## RequiredDeps: ViewerLog, ViewerLog_Items
 ## SavedVariables: BagViewerLogDB
-## IconTexture: Interface\AddOns\BagViewerLog\BVL_Logo.blp
+## IconTexture: Interface\AddOns\BagViewerLog\Assets\BVL_Logo.blp
 
 ## X-Curse-Project-ID: 1806278
 ## X-Wago-ID: vNAWyoKo
