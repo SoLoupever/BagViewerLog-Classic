@@ -15,8 +15,22 @@ local SetItemButtonDesaturated = SetItemButtonDesaturated
 
 local A = {}
 
+-- Quantité d'un bouton natif. Pas de SetItemButtonCount : il écrit btn.count, que le
+-- clic droit chez un marchand relit (objets remboursables) => taint.
+local function SetNativeCount(btn, n, format)
+    local fs = btn.Count
+    if n and n > 1 then
+        fs:SetText(format(n))
+        fs:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
+        fs:Show()
+    else
+        fs:Hide()
+    end
+end
+
 if ns.Env.modernBags then
     A.frameType = "ItemButton"
+    function A.count(btn, n) SetNativeCount(btn, n, GetFormattedItemQuantity) end
     function A.texture(btn, icon) btn:SetItemButtonTexture(icon) end
     function A.clear(btn) ClearItemButtonOverlay(btn) end
     function A.has(btn, icon) btn:SetHasItem(icon) end
@@ -28,6 +42,8 @@ else
     local COMMON = Enum.ItemQuality.Common or 1
     A.frameType = "Button"
     A.template  = "ItemButtonTemplate"   -- fournit icône, compte, bordure, recherche
+    local function Short(n) return n > 9999 and "*" or n end
+    function A.count(btn, n) SetNativeCount(btn, n, Short) end
     function A.texture(btn, icon) SetItemButtonTexture(btn, icon) end
     function A.clear() end   -- pas d'overlay à nettoyer
     function A.has(btn, icon) btn.hasItem = icon and 1 or nil end
@@ -213,9 +229,13 @@ function ns.UI.NewItemButtons()
             if native then A.has(btn, entry.icon) end
             A.texture(btn, entry.icon)
             A.quality(btn, quality, link)
-            SetItemButtonCount(btn, count)
-            if native then A.cooldown(btn, entry.icon)
-            else SetItemButtonDesaturated(btn, locked) end
+            if native then
+                A.count(btn, count)
+                A.cooldown(btn, entry.icon)
+            else
+                SetItemButtonCount(btn, count)
+                SetItemButtonDesaturated(btn, locked)
+            end
         end
         A.match(btn, ns.Search.Matches(entry))
         ns.UI.ApplyBadges(btn, entry)
@@ -228,11 +248,12 @@ function ns.UI.NewItemButtons()
         if btn.kind.container then
             A.has(btn, nil)
             A.noCooldown(btn)
+            A.count(btn, 0)
         else
             SetItemButtonDesaturated(btn, false)
+            SetItemButtonCount(btn, 0)
         end
         A.texture(btn, nil)
-        SetItemButtonCount(btn, 0)
         ns.UI.HideBadges(btn)
     end
 
