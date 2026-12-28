@@ -70,8 +70,8 @@ end
 
 local function AnchorScroll()
     scroll:ClearAllPoints()
-    scroll:SetPoint("TOPLEFT",     frame, "TOPLEFT",     PAD, -topChrome)
-    scroll:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -(PAD + SCROLLBAR_W), BOTTOM_CHROME)
+    scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -topChrome)
+    ns.UI.ScrollGutter(scroll, true, SCROLLBAR_W, PAD, BOTTOM_CHROME)   -- ajusté par Layout
 end
 
 local function SetTopChrome(h)
@@ -119,7 +119,11 @@ local function Layout()
     content:SetHeight(contentH)
     emptyText:SetShown(snap.numTabs == 0)
     -- La fenêtre suit le contenu, plafonnée à la hauteur de l'écran.
-    frame:SetHeight(math.min(contentH + topChrome + BOTTOM_CHROME, capH or math.huge, UIParent:GetHeight()))
+    local total = contentH + topChrome + BOTTOM_CHROME
+    local cap = math.min(capH or math.huge, UIParent:GetHeight())
+    local g = ns.UI.ScrollGutter(scroll, total > cap + 1, SCROLLBAR_W, PAD, BOTTOM_CHROME)
+    frame:SetWidth(PAD * 2 + CONTENT_W + g)
+    frame:SetHeight(math.min(total, cap))
 end
 
 function SwitchType(id)
@@ -221,6 +225,7 @@ local function Build()
     grip = ns.UI.ResizeGrip.New(frame, {
         frame   = function() return frame end,
         metrics = function() return M end,
+        gutter  = function() return scroll.bvlGutter end,
         descKey = "BANK_RESIZE_DESC",
     })
     ApplyLayout()
@@ -275,7 +280,8 @@ local function Build()
             if frame:IsShown() then Layout() end
         end)
     end
-    for _, ev in ipairs({ "CURSOR_ITEM_CHANGED", "ASSIGN_CHANGED", "CATEGORIES_CHANGED" }) do
+    for _, ev in ipairs({ "CURSOR_ITEM_CHANGED", "ASSIGN_CHANGED", "CATEGORIES_CHANGED",
+                          "LOCK_CHANGED" }) do
         ns.On(ev, QueueLayout)
     end
 end

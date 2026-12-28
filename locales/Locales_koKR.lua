@@ -131,6 +131,8 @@ ns.locales["koKR"] = {
     THEME_BLIZZARD         = "블리자드",
 
     SEARCH_PLACEHOLDER = "검색...",
+    SEARCH_CLEAR = "검색 지우기",
+    REMOVED_SLOT_TIP = "제거된 아이템",
     SEARCH_HELP_TITLE    = "고급 검색",
     SEARCH_HELP_NAME     = "여러 단어: 이름에 모두 포함되어야 함",
     SEARCH_HELP_QUALITY  = "q:epic, q:>=3, q:rare-epic: 품질",
@@ -178,4 +180,14 @@ ns.locales["koKR"] = {
     CAT_OTHER          = "기타",
     CAT_FREE           = "빈 칸",
 
+    HISTORY_SEARCH_PLACEHOLDER = "모든 캐릭터에서 검색...",
+    HISTORY_SEARCH_TITLE       = "검색: 모든 캐릭터",
+    HISTORY_SEARCH_LIMIT_FMT   = "검색: 처음 %d개 결과",
+    HISTORY_SEARCH_NONE        = "아이템을 찾을 수 없습니다",
+    HISTORY_SEARCH_HELP_CHAR   = "캐릭터 이름의 앞부분: 해당 캐릭터의 아이템만",
+    OPT_LOCK                   = "아이템 잠금",
+    OPT_LOCK_DESC              = "Alt + 왼쪽 클릭으로 아이템을 잠그거나 잠금 해제합니다. 잠긴 아이템은 오른쪽 클릭이나 분류 판매로 팔리지 않습니다.",
+    LOCK_BLOCKED               = "잠긴 아이템: Alt + 왼쪽 클릭으로 잠금 해제",
+    CHAR_SEARCH_PLACEHOLDER    = "캐릭터 검색...",
+    CHAR_SEARCH_NONE           = "캐릭터를 찾을 수 없습니다",
 }

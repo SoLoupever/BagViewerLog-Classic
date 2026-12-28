@@ -48,7 +48,9 @@ modules\Stack.lua
 modules\Cursor.lua
 modules\Assign.lua
 modules\ItemLevel.lua
+modules\Lock.lua
 modules\Vendor.lua
+modules\RemovedSlots.lua
 modules\Hearthstone.lua
 modules\Toy.lua
 modules\EquipSets.lua
@@ -71,6 +73,7 @@ modules\bank\Character.lua
 modules\bank\Tabs.lua
 modules\history\Bags.lua
 modules\history\Bank.lua
+modules\history\Search.lua
 
 ## ── UI ────────────────────────────────────────────────────────────
 ui\Theme.lua
@@ -90,14 +93,18 @@ ui\options\Compact.lua
 ui\Badges.lua
 ui\badges\ItemLevel.lua
 ui\badges\Reagent.lua
+ui\badges\Lock.lua
+ui\LockGuard.lua
 ui\ItemButtons.lua
 ui\DropZone.lua
 ui\buttons\Guild.lua
 ui\buttons\History.lua
+ui\buttons\Removed.lua
 ui\Sections.lua
 ui\PlusSlots.lua
 ui\CategoryGrid.lua
 ui\widgets\SearchBox.lua
+ui\widgets\SearchClear.lua
 ui\widgets\SortButton.lua
 ui\widgets\BagsButton.lua
 ui\widgets\OptionsButton.lua
@@ -123,6 +130,7 @@ ui\menu\ItemList.lua
 ui\menu\FilterEditor.lua
 ui\menu\ShareDialog.lua
 ui\menu\DiscordDialog.lua
+ui\options\Lock.lua
 ui\options\Discord.lua
 ui\options\General.lua
 ui\options\Categories.lua

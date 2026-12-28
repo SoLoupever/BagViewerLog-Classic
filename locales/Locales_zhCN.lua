@@ -131,6 +131,8 @@ ns.locales["zhCN"] = {
     THEME_BLIZZARD         = "暴雪",
 
     SEARCH_PLACEHOLDER = "搜索...",
+    SEARCH_CLEAR = "清除搜索",
+    REMOVED_SLOT_TIP = "物品已移除",
     SEARCH_HELP_TITLE    = "高级搜索",
     SEARCH_HELP_NAME     = "多个词：名称必须包含所有词",
     SEARCH_HELP_QUALITY  = "q:epic, q:>=3, q:rare-epic：品质",
@@ -178,4 +180,14 @@ ns.locales["zhCN"] = {
     CAT_OTHER          = "其他",
     CAT_FREE           = "空",
 
+    HISTORY_SEARCH_PLACEHOLDER = "搜索所有角色...",
+    HISTORY_SEARCH_TITLE       = "搜索：所有角色",
+    HISTORY_SEARCH_LIMIT_FMT   = "搜索：前 %d 个结果",
+    HISTORY_SEARCH_NONE        = "未找到物品",
+    HISTORY_SEARCH_HELP_CHAR   = "角色名开头：仅显示该角色的物品",
+    OPT_LOCK                   = "物品锁定",
+    OPT_LOCK_DESC              = "Alt + 左键点击物品可锁定或解锁。锁定的物品不会因右键点击或分类出售而卖出。",
+    LOCK_BLOCKED               = "物品已锁定：Alt + 左键点击解锁",
+    CHAR_SEARCH_PLACEHOLDER    = "搜索角色...",
+    CHAR_SEARCH_NONE           = "未找到角色",
 }

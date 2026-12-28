@@ -131,6 +131,8 @@ ns.locales["enUS"] = {
     THEME_BLIZZARD         = "Blizzard",
 
     SEARCH_PLACEHOLDER = "Search...",
+    SEARCH_CLEAR = "Clear search",
+    REMOVED_SLOT_TIP = "Item removed",
     SEARCH_HELP_TITLE    = "Advanced search",
     SEARCH_HELP_NAME     = "Several words: the name must contain them all",
     SEARCH_HELP_QUALITY  = "q:epic, q:>=3, q:rare-epic: quality",
@@ -178,4 +180,14 @@ ns.locales["enUS"] = {
     CAT_OTHER          = "Other",
     CAT_FREE           = "Empty",
 
+    HISTORY_SEARCH_PLACEHOLDER = "Search all characters...",
+    HISTORY_SEARCH_TITLE       = "Search: all characters",
+    HISTORY_SEARCH_LIMIT_FMT   = "Search: first %d results",
+    HISTORY_SEARCH_NONE        = "No items found",
+    HISTORY_SEARCH_HELP_CHAR   = "Start of a character name (3 letters): only their items",
+    OPT_LOCK                   = "Item locking",
+    OPT_LOCK_DESC              = "Alt + left-click an item to lock or unlock it. A locked item is not sold by right-click or by selling a category.",
+    LOCK_BLOCKED               = "Item locked: Alt + left-click to unlock it",
+    CHAR_SEARCH_PLACEHOLDER    = "Search a character...",
+    CHAR_SEARCH_NONE           = "No character found",
 }

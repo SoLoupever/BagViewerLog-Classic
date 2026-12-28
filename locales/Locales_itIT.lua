@@ -131,6 +131,8 @@ ns.locales["itIT"] = {
     THEME_BLIZZARD         = "Blizzard",
 
     SEARCH_PLACEHOLDER = "Cerca...",
+    SEARCH_CLEAR = "Cancella ricerca",
+    REMOVED_SLOT_TIP = "Oggetto rimosso",
     SEARCH_HELP_TITLE    = "Ricerca avanzata",
     SEARCH_HELP_NAME     = "Più parole: il nome deve contenerle tutte",
     SEARCH_HELP_QUALITY  = "q:epic, q:>=3, q:rare-epic: qualità",
@@ -178,4 +180,14 @@ ns.locales["itIT"] = {
     CAT_OTHER          = "Altro",
     CAT_FREE           = "Vuoto",
 
+    HISTORY_SEARCH_PLACEHOLDER = "Cerca su tutti i personaggi...",
+    HISTORY_SEARCH_TITLE       = "Ricerca: tutti i personaggi",
+    HISTORY_SEARCH_LIMIT_FMT   = "Ricerca: primi %d risultati",
+    HISTORY_SEARCH_NONE        = "Nessun oggetto trovato",
+    HISTORY_SEARCH_HELP_CHAR   = "Inizio del nome di un personaggio (3 lettere): solo i suoi oggetti",
+    OPT_LOCK                   = "Blocco oggetti",
+    OPT_LOCK_DESC              = "Alt + clic sinistro su un oggetto per bloccarlo o sbloccarlo. Un oggetto bloccato non viene venduto con il clic destro né vendendo una categoria.",
+    LOCK_BLOCKED               = "Oggetto bloccato: Alt + clic sinistro per sbloccarlo",
+    CHAR_SEARCH_PLACEHOLDER    = "Cerca un personaggio...",
+    CHAR_SEARCH_NONE           = "Nessun personaggio trovato",
 }

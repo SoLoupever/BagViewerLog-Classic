@@ -131,6 +131,8 @@ ns.locales["ruRU"] = {
     THEME_BLIZZARD         = "Blizzard",
 
     SEARCH_PLACEHOLDER = "Поиск...",
+    SEARCH_CLEAR = "Очистить поиск",
+    REMOVED_SLOT_TIP = "Предмет убран",
     SEARCH_HELP_TITLE    = "Расширенный поиск",
     SEARCH_HELP_NAME     = "Несколько слов: название должно содержать их все",
     SEARCH_HELP_QUALITY  = "q:epic, q:>=3, q:rare-epic: качество",
@@ -178,4 +180,14 @@ ns.locales["ruRU"] = {
     CAT_OTHER          = "Другое",
     CAT_FREE           = "Пусто",
 
+    HISTORY_SEARCH_PLACEHOLDER = "Поиск по всем персонажам...",
+    HISTORY_SEARCH_TITLE       = "Поиск: все персонажи",
+    HISTORY_SEARCH_LIMIT_FMT   = "Поиск: первые результаты (%d)",
+    HISTORY_SEARCH_NONE        = "Предметы не найдены",
+    HISTORY_SEARCH_HELP_CHAR   = "Начало имени персонажа (3 буквы): только его предметы",
+    OPT_LOCK                   = "Блокировка предметов",
+    OPT_LOCK_DESC              = "Alt + левый щелчок по предмету, чтобы заблокировать или разблокировать его. Заблокированный предмет не продаётся ни правым щелчком, ни при продаже категории.",
+    LOCK_BLOCKED               = "Предмет заблокирован: Alt + левый щелчок, чтобы разблокировать",
+    CHAR_SEARCH_PLACEHOLDER    = "Поиск персонажа...",
+    CHAR_SEARCH_NONE           = "Персонаж не найден",
 }

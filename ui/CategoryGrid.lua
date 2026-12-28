@@ -71,12 +71,16 @@ function ns.UI.NewCategoryGrid(cfg)
     local function ContextClick(ctx)
         wipe(gathered)
         local list = ctx.list
-        for i = 1, #list do gathered[#gathered + 1] = list[i] end
+        for i = 1, #list do
+            if list[i].id then gathered[#gathered + 1] = list[i] end
+        end
         if ctx.kids then
             for _, kid in ipairs(ctx.kids) do
                 if not kid.noBulk then
                     local kl = ctx.groups[kid.id] or EMPTY
-                    for i = 1, #kl do gathered[#gathered + 1] = kl[i] end
+                    for i = 1, #kl do
+                        if kl[i].id then gathered[#gathered + 1] = kl[i] end
+                    end
                 end
             end
         end
@@ -363,7 +367,7 @@ function ns.UI.NewCategoryGrid(cfg)
         local nFree = 0
         if not noFree then
             local free = snap.free
-            if #free > 0 then
+            if #free > 0 and not snap.hideFree then
                 nFree = 1
                 local f = freeSlots[1]
                 f.slot, f.num = pickFree and pickFree(free) or free[1], #free

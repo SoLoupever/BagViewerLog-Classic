@@ -82,6 +82,9 @@ local CONTAINER = {
         if btn.BattlepayItemTexture then btn.BattlepayItemTexture:Hide() end
         if btn.NewItemTexture then btn.NewItemTexture:Hide() end
         btn.cd = _G[btn:GetName() .. "Cooldown"]
+        btn:HookScript("PreClick", function(self, mouse)
+            ns.Fire("ITEM_PRECLICK", self:GetParent():GetID(), self:GetID(), mouse)
+        end)
         return btn
     end,
 }
@@ -237,6 +240,7 @@ function ns.UI.NewItemButtons()
                 SetItemButtonDesaturated(btn, locked)
             end
         end
+        if native then ns.UI.LockGuard.Update(btn, ns.Lock.Is(entry)) end
         A.match(btn, ns.Search.Matches(entry))
         ns.UI.ApplyBadges(btn, entry)
     end
@@ -246,6 +250,7 @@ function ns.UI.NewItemButtons()
         btn.mode, btn.sId, btn.sCount, btn.sLink, btn.sQuality = mode, nil, nil, nil, nil
         btn.sFree, btn.sLocked = nil, nil
         if btn.kind.container then
+            ns.UI.LockGuard.Update(btn, false)
             A.has(btn, nil)
             A.noCooldown(btn)
             A.count(btn, 0)
