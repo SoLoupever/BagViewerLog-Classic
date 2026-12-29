@@ -19,6 +19,7 @@ local function NewButton(parent, onSelect, w)
     local b = ns.UI.Button(parent, w, 26, "")
     b.label:SetWidth(w - 8)
     b.label:SetWordWrap(false)
+    b.bvlPaint = function(s) Highlight(s, s.selected) end
     b:SetScript("OnLeave", function(s)
         Highlight(s, s.selected)
         GameTooltip_Hide()

@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 -- Type de banque : personnage. Deux modèles selon le client (comme le scanner
--- de ViewerLog_Items) : BANK_CONTAINER + sacs de banque, ou onglets
+-- de ViewerLog-Classic_Items) : BANK_CONTAINER + sacs de banque, ou onglets
 -- Enum.BagIndex.CharacterBankTab_N. Seuls les conteneurs avec emplacements comptent.
 
 local candidates = {}

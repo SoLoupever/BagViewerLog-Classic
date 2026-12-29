@@ -12,6 +12,15 @@ local EMPTY = "Interface\\PaperDoll\\UI-PaperDoll-Slot-Bag"
 local bar, def
 local slots = {}
 
+-- Bordure : qualité du sac posé, sinon couleur du thème.
+local function PaintBorder(s)
+    local r, g, b = C.innerBorder[1], C.innerBorder[2], C.innerBorder[3]
+    local link = s.state.link
+    local q = link and C_Item.GetItemQualityByID(link)
+    if q then r, g, b = C_Item.GetItemQualityColor(q) end
+    s:SetBackdropBorderColor(r, g, b, 1)
+end
+
 local function UpdateSlot(s)
     local st = s.state
     def.bagSlots.Refresh(s.index, st)
@@ -28,12 +37,7 @@ local function UpdateSlot(s)
     if st.owned then s.icon:SetVertexColor(1, 1, 1) else s.icon:SetVertexColor(1, 0.2, 0.2) end
     s.count:SetText(st.link and st.size or "")
 
-    local r, g, b = C.innerBorder[1], C.innerBorder[2], C.innerBorder[3]
-    if st.link then
-        local q = C_Item.GetItemQualityByID(st.link)
-        if q then r, g, b = C_Item.GetItemQualityColor(q) end
-    end
-    s:SetBackdropBorderColor(r, g, b, 1)
+    PaintBorder(s)
 end
 
 local function Refresh()
@@ -64,6 +68,7 @@ end
 
 local function Build(count)
     bar = ns.UI.Flat(UIParent, "bg", "border")
+    bar.bvlNoHeader = true
     ns.UI.Surface(bar)
     bar:SetFrameStrata("DIALOG")
     bar:SetSize(PAD * 2 + count * SIZE + (count - 1) * GAP, PAD * 2 + SIZE)
@@ -74,6 +79,7 @@ local function Build(count)
         s:SetSize(SIZE, SIZE)
         s:SetPoint("LEFT", bar, "LEFT", PAD + (i - 1) * (SIZE + GAP), 0)
         s.index, s.state = i, {}
+        s.bvlPaint = PaintBorder
 
         s.icon = s:CreateTexture(nil, "ARTWORK")
         s.icon:SetPoint("TOPLEFT", 3, -3)

@@ -129,6 +129,8 @@ ns.locales["enUS"] = {
     APPEARANCE_PERCENT_FMT = "%d%%",
     THEME_BAGVIEWERLOG     = "BagViewerLog",
     THEME_BLIZZARD         = "Blizzard",
+    THEME_ELVUI            = "ElvUI",
+    THEME_ELLESMEREUI      = "EllesmereUI",
 
     SEARCH_PLACEHOLDER = "Search...",
     SEARCH_CLEAR = "Clear search",
@@ -190,4 +192,8 @@ ns.locales["enUS"] = {
     LOCK_BLOCKED               = "Item locked: Alt + left-click to unlock it",
     CHAR_SEARCH_PLACEHOLDER    = "Search a character...",
     CHAR_SEARCH_NONE           = "No character found",
+    MONEY_OTHERS               = "Gold on other characters",
+    MONEY_TOTAL                = "Account total",
+    MONEY_NONE                 = "No gold known yet: log in once on your other characters",
+    MONEY_SCROLL_FMT           = "Mouse wheel to scroll (%d-%d of %d)",
 }

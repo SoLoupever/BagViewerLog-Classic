@@ -1,6 +1,6 @@
 local addonName, ns = ...
 
--- Réglages dans BagViewerLogDB (SavedVariables propre : l'API Classic n'a pas
+-- Réglages dans BagViewerLogClassicDB (SavedVariables propre : l'API Classic n'a pas
 -- de stockage par module).
 
 local DEFAULTS = {}
@@ -8,10 +8,10 @@ local DEFAULTS = {}
 ns.Settings = {}
 
 local function Store()
-    local db = _G.BagViewerLogDB
+    local db = _G.BagViewerLogClassicDB
     if not db then
         db = {}
-        _G.BagViewerLogDB = db
+        _G.BagViewerLogClassicDB = db
     end
     return db
 end

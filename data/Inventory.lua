@@ -1,6 +1,6 @@
 local addonName, ns = ...
 
--- Données du sac : lecture de ViewerLogAPI.GetBags (ViewerLog_Items), groupées
+-- Données du sac : lecture de ViewerLogAPI.GetBags (ViewerLog-Classic_Items), groupées
 -- par catégorie. Le nombre d'emplacements vient de C_Container.
 -- Reconstruction complète uniquement UI ouverte (SetActive) ; sac fermé, seuls
 -- les totaux sont lus (INVENTORY_SCANNED), pour suivre les nouveaux objets.
@@ -170,7 +170,7 @@ function ns.Inventory.SetActive(on)
     if on then Rebuild(true) end
 end
 
--- BAG_UPDATE_DELAYED arrive après les BAG_UPDATE ; le scanner de ViewerLog_Items
+-- BAG_UPDATE_DELAYED arrive après les BAG_UPDATE ; le scanner de ViewerLog-Classic_Items
 -- écrit à la frame suivante, d'où le court délai.
 local function OnTimer()
     scheduled = false

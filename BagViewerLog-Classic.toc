@@ -1,18 +1,20 @@
 ## Interface: 11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50503, 50504
-## Title: BagViewerLog
+## Title: BagViewerLog-Classic
 ## Notes: Modern bag replacement in the ViewerLog style (Classic)
 ## Notes-frFR: Sac moderne au style ViewerLog (Classic)
 ## Author: SoLoup_ever
-## Version: 0.1.0
-## RequiredDeps: ViewerLog, ViewerLog_Items
-## SavedVariables: BagViewerLogDB
-## IconTexture: Interface\AddOns\BagViewerLog\Assets\BVL_Logo.blp
+## Version: 0.9.1
+## RequiredDeps: ViewerLog-Classic, ViewerLog-Classic_Items
+## OptionalDeps: BagViewerLog, ElvUI, EllesmereUI, CanIMogIt, ViewerLog-Classic_Monnaie
+## SavedVariables: BagViewerLogClassicDB
+## IconTexture: Interface\AddOns\BagViewerLog-Classic\Assets\BVL_Logo.blp
 
 ## X-Curse-Project-ID: 1806278
 ## X-Wago-ID: vNAWyoKo
 
 ## ── NOYAU ─────────────────────────────────────────────────────────
 core\Init.lua
+core\Migration.lua
 core\Identity.lua
 core\Env.lua
 core\Settings.lua
@@ -86,6 +88,9 @@ ui\Movable.lua
 ui\ScrollBar.lua
 ui\themes\BagViewerLog.lua
 ui\themes\Blizzard.lua
+ui\HostTheme.lua
+ui\themes\ElvUI.lua
+ui\themes\EllesmereUI.lua
 ui\Registry.lua
 ui\options\Registry.lua
 ui\options\Kit.lua
@@ -96,6 +101,7 @@ ui\badges\Reagent.lua
 ui\badges\Lock.lua
 ui\LockGuard.lua
 ui\ItemButtons.lua
+ui\CanIMogIt.lua
 ui\DropZone.lua
 ui\buttons\Guild.lua
 ui\buttons\History.lua
@@ -110,7 +116,9 @@ ui\widgets\BagsButton.lua
 ui\widgets\OptionsButton.lua
 ui\widgets\ViewList.lua
 ui\widgets\CloseButton.lua
+ui\MoneyPopup.lua
 ui\widgets\Money.lua
+ui\widgets\Currencies.lua
 ui\widgets\CharButton.lua
 ui\widgets\HistoryButton.lua
 ui\widgets\ResizeGrip.lua

@@ -129,6 +129,8 @@ ns.locales["ruRU"] = {
     APPEARANCE_PERCENT_FMT = "%d%%",
     THEME_BAGVIEWERLOG     = "BagViewerLog",
     THEME_BLIZZARD         = "Blizzard",
+    THEME_ELVUI            = "ElvUI",
+    THEME_ELLESMEREUI      = "EllesmereUI",
 
     SEARCH_PLACEHOLDER = "Поиск...",
     SEARCH_CLEAR = "Очистить поиск",
@@ -190,4 +192,8 @@ ns.locales["ruRU"] = {
     LOCK_BLOCKED               = "Предмет заблокирован: Alt + левый щелчок, чтобы разблокировать",
     CHAR_SEARCH_PLACEHOLDER    = "Поиск персонажа...",
     CHAR_SEARCH_NONE           = "Персонаж не найден",
+    MONEY_OTHERS               = "Золото других персонажей",
+    MONEY_TOTAL                = "Всего на учетной записи",
+    MONEY_NONE                 = "Данных о золоте нет: войдите по одному разу другими персонажами",
+    MONEY_SCROLL_FMT           = "Прокрутка колесом мыши (%d-%d из %d)",
 }

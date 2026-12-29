@@ -129,6 +129,8 @@ ns.locales["itIT"] = {
     APPEARANCE_PERCENT_FMT = "%d%%",
     THEME_BAGVIEWERLOG     = "BagViewerLog",
     THEME_BLIZZARD         = "Blizzard",
+    THEME_ELVUI            = "ElvUI",
+    THEME_ELLESMEREUI      = "EllesmereUI",
 
     SEARCH_PLACEHOLDER = "Cerca...",
     SEARCH_CLEAR = "Cancella ricerca",
@@ -190,4 +192,8 @@ ns.locales["itIT"] = {
     LOCK_BLOCKED               = "Oggetto bloccato: Alt + clic sinistro per sbloccarlo",
     CHAR_SEARCH_PLACEHOLDER    = "Cerca un personaggio...",
     CHAR_SEARCH_NONE           = "Nessun personaggio trovato",
+    MONEY_OTHERS               = "Oro degli altri personaggi",
+    MONEY_TOTAL                = "Totale dell'account",
+    MONEY_NONE                 = "Nessun oro noto: accedi una volta con gli altri personaggi",
+    MONEY_SCROLL_FMT           = "Rotellina per scorrere (%d-%d di %d)",
 }

@@ -129,6 +129,8 @@ ns.locales["zhTW"] = {
     APPEARANCE_PERCENT_FMT = "%d%%",
     THEME_BAGVIEWERLOG     = "BagViewerLog",
     THEME_BLIZZARD         = "暴雪",
+    THEME_ELVUI            = "ElvUI",
+    THEME_ELLESMEREUI      = "EllesmereUI",
 
     SEARCH_PLACEHOLDER = "搜尋...",
     SEARCH_CLEAR = "清除搜尋",
@@ -190,4 +192,8 @@ ns.locales["zhTW"] = {
     LOCK_BLOCKED               = "物品已鎖定：Alt + 左鍵點擊解鎖",
     CHAR_SEARCH_PLACEHOLDER    = "搜尋角色...",
     CHAR_SEARCH_NONE           = "找不到角色",
+    MONEY_OTHERS               = "其他角色的金幣",
+    MONEY_TOTAL                = "帳號總計",
+    MONEY_NONE                 = "尚無金幣資料：請用其他角色各登入一次",
+    MONEY_SCROLL_FMT           = "捲動滑鼠滾輪 (%d-%d / %d)",
 }

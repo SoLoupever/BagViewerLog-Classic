@@ -129,6 +129,8 @@ ns.locales["deDE"] = {
     APPEARANCE_PERCENT_FMT = "%d%%",
     THEME_BAGVIEWERLOG     = "BagViewerLog",
     THEME_BLIZZARD         = "Blizzard",
+    THEME_ELVUI            = "ElvUI",
+    THEME_ELLESMEREUI      = "EllesmereUI",
 
     SEARCH_PLACEHOLDER = "Suchen...",
     SEARCH_CLEAR = "Suche löschen",
@@ -190,4 +192,8 @@ ns.locales["deDE"] = {
     LOCK_BLOCKED               = "Gegenstand gesperrt: Alt + Linksklick zum Entsperren",
     CHAR_SEARCH_PLACEHOLDER    = "Charakter suchen...",
     CHAR_SEARCH_NONE           = "Kein Charakter gefunden",
+    MONEY_OTHERS               = "Gold anderer Charaktere",
+    MONEY_TOTAL                = "Gesamt (Account)",
+    MONEY_NONE                 = "Noch kein Gold bekannt: Logge dich einmal mit deinen anderen Charakteren ein",
+    MONEY_SCROLL_FMT           = "Mausrad zum Scrollen (%d-%d von %d)",
 }

@@ -125,7 +125,7 @@ local function Refresh()
     if dirty then ns.Fire("BANK_CHANGED") end
 end
 
--- Actif : suit les changements. Le scanner de ViewerLog_Items n'écrit qu'après
+-- Actif : suit les changements. Le scanner de ViewerLog-Classic_Items n'écrit qu'après
 -- l'ouverture : un second relevé le rattrape. Fermé : tout est libéré.
 function ns.Bank.SetActive(on)
     active = on
