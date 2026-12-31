@@ -1,7 +1,6 @@
 package-as: BagViewerLog-Classic
 
 move-folders:
-  BagViewerLog-Classic/BagViewerLog: BagViewerLog
 
 ignore:
   - .github
